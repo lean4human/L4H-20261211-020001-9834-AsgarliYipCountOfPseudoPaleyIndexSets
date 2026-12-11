@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p\\ge 3$, fix a generator $g$ of the multiplicative group $\\mathbb F_{p^4}^{\\times}$.",
+      "id": "prime-and-generator",
+      "lean_fragment": "  ∀ (p : ℕ) [Fact p.Prime], 3 ≤ p →\n    ∀ g : GaloisField p 4, IsPrimitiveRoot g (p ^ 4 - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le j\\le p$, write $C_j=g^j\\langle g^{p+1}\\rangle$ for the cyclotomic classes of index $p+1$.",
+      "id": "cyclotomic-classes",
+      "lean_fragment": "      let zeroIndex : Fin (p + 1) := ⟨0, Nat.zero_lt_succ p⟩\n      let cyclotomicClass (j : Fin (p + 1)) : Set (GaloisField p 4) :=\n        {x | ∃ m : ℕ, x = g ^ (j.val + (p + 1) * m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given $I\\subseteq\\{0,1,\\ldots,p\\}$ with $0\\in I$ and $|I|=(p+1)/2$",
+      "id": "admissible-index-sets",
+      "lean_fragment": "      Nat.card {I : Finset (Fin (p + 1)) //\n        zeroIndex ∈ I ∧ I.card = (p + 1) / 2 ∧ hasCliqueNumber (graph I) (p ^ 2)} =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $PP(p^4,p+1,I)$ be the graph on the additive group of $\\mathbb F_{p^4}$ in which distinct vertices $x,y$ are adjacent when $y-x\\in\\bigcup_{j\\in I}C_j$.",
+      "id": "cayley-adjacency",
+      "lean_fragment": "      let graph (I : Finset (Fin (p + 1))) : SimpleGraph (GaloisField p 4) :=\n        SimpleGraph.fromRel (fun x y => y - x ∈ (⋃ j ∈ I, cyclotomicClass j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\omega(PP(p^4,p+1,I))=p^2$, where $\\omega$ is the size of a largest clique.",
+      "id": "clique-number",
+      "lean_fragment": "      let hasCliqueNumber (G : SimpleGraph (GaloisField p 4)) (n : ℕ) : Prop :=\n        (∃ S : Finset (GaloisField p 4), G.IsClique (S : Set (GaloisField p 4)) ∧ S.card = n) ∧\n          (∀ S : Finset (GaloisField p 4), G.IsClique (S : Set (GaloisField p 4)) → S.card ≤ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that exactly $\\frac{p^2+3}{4}$ such index sets $I$ satisfy $\\omega(PP(p^4,p+1,I))=p^2$, where $\\omega$ is the size of a largest clique.",
+      "id": "exact-count",
+      "lean_fragment": "      Nat.card {I : Finset (Fin (p + 1)) //\n        zeroIndex ∈ I ∧ I.card = (p + 1) / 2 ∧ hasCliqueNumber (graph I) (p ^ 2)} =\n          (p ^ 2 + 3) / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-beae522cbc0f6613933c041722931e28363f0f86",
+  "reading": {
+    "en": {
+      "contribution": "The target states the precise count of distinct index sets for which the clique number is the square of the prime. To state the asserted number, add three to the square of the prime and divide the sum by four. The count includes the Paley choice.",
+      "credit": "Shamil Asgarli and Chi Hoi Yip posed the count in the opening sentence of Conjecture 5.8. They derived it conditionally in Proposition 5.10. The separate Trureturing result addresses the two-dimensional clique classification in Conjecture 5.9.",
+      "motivation": "The square-root bound applies to these pseudo-Paley graphs, yet equality is unusual. The question asks how many selections of half the cyclotomic classes that include the zeroth class attain that bound for each odd prime.",
+      "statement": "For every prime $p\\ge 3$, fix a generator $g$ of the multiplicative group $\\mathbb F_{p^4}^{\\times}$. For $0\\le j\\le p$, write $C_j=g^j\\langle g^{p+1}\\rangle$ for the cyclotomic classes of index $p+1$. Given $I\\subseteq\\{0,1,\\ldots,p\\}$ with $0\\in I$ and $|I|=(p+1)/2$, let $PP(p^4,p+1,I)$ be the graph on the additive group of $\\mathbb F_{p^4}$ in which distinct vertices $x,y$ are adjacent when $y-x\\in\\bigcup_{j\\in I}C_j$.\n\nShow that exactly $\\frac{p^2+3}{4}$ such index sets $I$ satisfy $\\omega(PP(p^4,p+1,I))=p^2$, where $\\omega$ is the size of a largest clique.",
+      "title": "Asgarli–Yip’s counting conjecture for pseudo-Paley graphs with the largest possible clique number"
+    },
+    "zh": {
+      "contribution": "目标精确统计使团数等于素数平方的指标集。猜想的数值是素数平方加三后除以四，其中包括 Paley 图对应的选择，每个不同的指标集各计一次。",
+      "credit": "Shamil Asgarli 与 Chi Hoi Yip 在猜想 5.8 第一句提出这个计数，并在命题 5.10 给出条件推导。Trureturing 的固定声明证明的是猜想 5.9 的二维团分类。",
+      "motivation": "这族伪 Paley 图的团数有平方根上界，达到上界的选择较少。原题问对每个奇素数，在恰选一半分圆类且包含第零类的条件下，有多少种选择达到这个上界。",
+      "statement": "对每个素数 $p\\ge 3$，固定有限域乘法群 $\\mathbb F_{p^4}^{\\times}$ 的一个生成元 $g$。对 $0\\le j\\le p$，记 $C_j=g^j\\langle g^{p+1}\\rangle$ 为指数 $p+1$ 的分圆类。给定满足 $0\\in I$ 且 $|I|=(p+1)/2$ 的子集 $I\\subseteq\\{0,1,\\ldots,p\\}$，令 $PP(p^4,p+1,I)$ 为以 $\\mathbb F_{p^4}$ 的加法群为顶点集的图。两个不同顶点 $x,y$ 相邻当且仅当 $y-x\\in\\bigcup_{j\\in I}C_j$。\n\n证明满足 $\\omega(PP(p^4,p+1,I))=p^2$ 的此类指标集 $I$ 恰有 $\\frac{p^2+3}{4}$ 个。这里 $\\omega$ 是团数，即最大团的大小。",
+      "title": "Asgarli–Yip 关于达到团数上界的伪 Paley 图的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020001-9834-AsgarliYipCountOfPseudoPaleyIndexSets",
+  "review_scope": {
+    "boundary_cases": "The least permitted prime is three. Every permitted prime makes both quotients integral. The zeroth index is present, the highest admissible index is the prime, and the graph is loopless.",
+    "correspondence": {
+      "conclusion": "The assertion gives the exact cardinality of the qualifying index sets. It divides the sum of the prime squared and three by four. The count includes the Paley index set.",
+      "correspondence": "Generator powers give the source’s cosets and the connection set is closed under negation. The target’s existence and upper-bound clauses together express clique-number equality.",
+      "definitions": "The paper’s finite-field conventions, cyclotomic classes, Cayley graph and clique number are modeled by a GaloisField, generator powers, a simple graph and an attained maximum of finite clique sizes.",
+      "hypotheses": "Each prime is at least three, each generator has full multiplicative order, and admissible subsets contain the zeroth index and have half the available indices.",
+      "reviewer": "site-review-7_8G9rb3A4xM18iZuDp6_rsIZqTmiGZ_eFEc1G0HIOY",
+      "scope": "The frozen goal is the first sentence of Conjecture 5.8. Its second sentence concerns the structure of maximum cliques, and Conjecture 5.9 concerns the classification of two-dimensional subspaces.",
+      "source_statement": "The first sentence of Conjecture 5.8 in Section 5.3, page 17 of arXiv version five, is the complete counting assertion."
+    },
+    "dependencies": "Definition 1.1 and equation one fix the graph. Theorem 1.6 supplies its known clique bound. Proposition 5.10 explains the conditional argument, and the frozen assertion takes no conjecture as a premise.",
+    "domains": "The variables range over natural-number primes, generators and vertices of a prime fourth-power field, and finite subsets of the bounded index type.",
+    "nonvacuity": "Each applicable field has a primitive generator. The Paley subset consists of all even indices and realizes the required clique number.",
+    "preparer": "site-publication-beae522cbc0f6613933c041722931e28363f0f86",
+    "reviewer": "site-review-7_8G9rb3A4xM18iZuDp6_rsIZqTmiGZ_eFEc1G0HIOY",
+    "source_sha256": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114",
+    "target_digest": "f588a528ab4c3d649b130134c6f40ea2b9a7aa65de04326cde9c033bb89c4837"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Section 5.3, first sentence of Conjecture 5.8, page 17. Section 1, Definition 1.1 and equation (1), pages 1–2.",
+    "path": "README.md",
+    "prior_credit": "Shamil Asgarli and Chi Hoi Yip posed this count in the first sentence of Conjecture 5.8. The same authors derive it conditionally in Proposition 5.10.",
+    "revision": "beae522cbc0f6613933c041722931e28363f0f86",
+    "sha256": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114"
+  },
+  "source_digest": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114",
+  "sources": {
+    "README.md": {
+      "sha256": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime], 3 ≤ p →\n    ∀ g : GaloisField p 4, IsPrimitiveRoot g (p ^ 4 - 1) →\n      let zeroIndex : Fin (p + 1) := ⟨0, Nat.zero_lt_succ p⟩\n      let cyclotomicClass (j : Fin (p + 1)) : Set (GaloisField p 4) :=\n        {x | ∃ m : ℕ, x = g ^ (j.val + (p + 1) * m)}\n      let graph (I : Finset (Fin (p + 1))) : SimpleGraph (GaloisField p 4) :=\n        SimpleGraph.fromRel (fun x y => y - x ∈ (⋃ j ∈ I, cyclotomicClass j))\n      let hasCliqueNumber (G : SimpleGraph (GaloisField p 4)) (n : ℕ) : Prop :=\n        (∃ S : Finset (GaloisField p 4), G.IsClique (S : Set (GaloisField p 4)) ∧ S.card = n) ∧\n          (∀ S : Finset (GaloisField p 4), G.IsClique (S : Set (GaloisField p 4)) → S.card ≤ n)\n      Nat.card {I : Finset (Fin (p + 1)) //\n        zeroIndex ∈ I ∧ I.card = (p + 1) / 2 ∧ hasCliqueNumber (graph I) (p ^ 2)} =\n          (p ^ 2 + 3) / 4\n",
+    "state": "preparing",
+    "target_digest": "f588a528ab4c3d649b130134c6f40ea2b9a7aa65de04326cde9c033bb89c4837"
+  },
+  "target_id": "proposition"
+}
