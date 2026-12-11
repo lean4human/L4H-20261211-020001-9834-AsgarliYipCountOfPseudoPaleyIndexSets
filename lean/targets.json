@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020001-9834-AsgarliYipCountOfPseudoPaleyIndexSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p\\ge 3$, fix a generator $g$ of the multiplicative group $\\mathbb F_{p^4}^{\\times}$. For $0\\le j\\le p$, write $C_j=g^j\\langle g^{p+1}\\rangle$ for the cyclotomic classes of index $p+1$. Given $I\\subseteq\\{0,1,\\ldots,p\\}$ with $0\\in I$ and $|I|=(p+1)/2$, let $PP(p^4,p+1,I)$ be the graph on the additive group of $\\mathbb F_{p^4}$ in which distinct vertices $x,y$ are adjacent when $y-x\\in\\bigcup_{j\\in I}C_j$.\n\nShow that exactly $\\frac{p^2+3}{4}$ such index sets $I$ satisfy $\\omega(PP(p^4,p+1,I))=p^2$, where $\\omega$ is the size of a largest clique.",
+          "title": "Asgarli–Yip’s counting conjecture for pseudo-Paley graphs with the largest possible clique number",
+          "value": "The formula would count exactly how many choices of half the cyclotomic classes, with the zeroth class included, produce pseudo-Paley graphs of fourth-power order that attain the square-root clique bound."
+        },
+        "zh": {
+          "statement": "对每个素数 $p\\ge 3$，固定有限域乘法群 $\\mathbb F_{p^4}^{\\times}$ 的一个生成元 $g$。对 $0\\le j\\le p$，记 $C_j=g^j\\langle g^{p+1}\\rangle$ 为指数 $p+1$ 的分圆类。给定满足 $0\\in I$ 且 $|I|=(p+1)/2$ 的子集 $I\\subseteq\\{0,1,\\ldots,p\\}$，令 $PP(p^4,p+1,I)$ 为以 $\\mathbb F_{p^4}$ 的加法群为顶点集的图。两个不同顶点 $x,y$ 相邻当且仅当 $y-x\\in\\bigcup_{j\\in I}C_j$。\n\n证明满足 $\\omega(PP(p^4,p+1,I))=p^2$ 的此类指标集 $I$ 恰有 $\\frac{p^2+3}{4}$ 个。这里 $\\omega$ 是团数，即最大团的大小。",
+          "title": "Asgarli–Yip 关于达到团数上界的伪 Paley 图的计数猜想",
+          "value": "该公式给出一个精确计数。在选取一半分圆类且包含第零类的前提下，它计算有多少种选择使所得素数四次幂阶伪 Paley 图达到团数的平方根上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shamil Asgarli",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Section 5.3, first sentence of Conjecture 5.8, page 17. Section 1, Definition 1.1 and equation (1), pages 1–2.",
+        "path": "README.md",
+        "prior_credit": "Shamil Asgarli and Chi Hoi Yip posed this count in the first sentence of Conjecture 5.8. The same authors derive it conditionally in Proposition 5.10.",
+        "revision": "beae522cbc0f6613933c041722931e28363f0f86",
+        "sha256": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114"
+      },
+      "state": "preparing",
+      "target_digest": "f588a528ab4c3d649b130134c6f40ea2b9a7aa65de04326cde9c033bb89c4837"
+    }
+  }
 }
