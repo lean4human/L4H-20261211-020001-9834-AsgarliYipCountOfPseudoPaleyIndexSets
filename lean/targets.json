@@ -24,6 +24,30 @@
           "value": "该公式给出一个精确计数。在选取一半分圆类且包含第零类的前提下，它计算有多少种选择使所得素数四次幂阶伪 Paley 图达到团数的平方根上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The least permitted prime is three. Every permitted prime makes both quotients integral. The zeroth index is present, the highest admissible index is the prime, and the graph is loopless.",
+        "correspondence": {
+          "conclusion": "The assertion gives the exact cardinality of the qualifying index sets. It divides the sum of the prime squared and three by four. The count includes the Paley index set.",
+          "correspondence": "Generator powers give the source’s cosets and the connection set is closed under negation. The target’s existence and upper-bound clauses together express clique-number equality.",
+          "definitions": "The paper’s finite-field conventions, cyclotomic classes, Cayley graph and clique number are modeled by a GaloisField, generator powers, a simple graph and an attained maximum of finite clique sizes.",
+          "hypotheses": "Each prime is at least three, each generator has full multiplicative order, and admissible subsets contain the zeroth index and have half the available indices.",
+          "reviewer": "site-review-7_8G9rb3A4xM18iZuDp6_rsIZqTmiGZ_eFEc1G0HIOY",
+          "scope": "The frozen goal is the first sentence of Conjecture 5.8. Its second sentence concerns the structure of maximum cliques, and Conjecture 5.9 concerns the classification of two-dimensional subspaces.",
+          "source_statement": "The first sentence of Conjecture 5.8 in Section 5.3, page 17 of arXiv version five, is the complete counting assertion."
+        },
+        "dependencies": "Definition 1.1 and equation one fix the graph. Theorem 1.6 supplies its known clique bound. Proposition 5.10 explains the conditional argument, and the frozen assertion takes no conjecture as a premise.",
+        "domains": "The variables range over natural-number primes, generators and vertices of a prime fourth-power field, and finite subsets of the bounded index type.",
+        "evidence": {
+          "audit_sha256": "29ebf32e34b8f10b654eb439315797890dab3bad5b9bf42109f14d26b7430944",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c91fa53c3a903736b0081f4ac3c953fd97ab42a7a5625dc6876a1dbdf6e13b6b"
+        },
+        "nonvacuity": "Each applicable field has a primitive generator. The Paley subset consists of all even indices and realizes the required clique number.",
+        "preparer": "site-publication-beae522cbc0f6613933c041722931e28363f0f86",
+        "reviewer": "site-review-7_8G9rb3A4xM18iZuDp6_rsIZqTmiGZ_eFEc1G0HIOY",
+        "source_sha256": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114",
+        "target_digest": "f588a528ab4c3d649b130134c6f40ea2b9a7aa65de04326cde9c033bb89c4837"
+      },
       "source": {
         "authors": [
           "Shamil Asgarli",
@@ -35,7 +59,7 @@
         "revision": "beae522cbc0f6613933c041722931e28363f0f86",
         "sha256": "680c98f5942c5ca56007d680e0eea54baf2f94c2a33eca182a7aa5cb9ce54114"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f588a528ab4c3d649b130134c6f40ea2b9a7aa65de04326cde9c033bb89c4837"
     }
   }
